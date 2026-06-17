@@ -1,0 +1,136 @@
+@keyframes sd-spin { to { transform: rotate(360deg); } }
+.sd-loading {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 50vh; gap: 16px; color: #8b7fa8;
+}
+.sd-spinner {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(168,85,247,0.2);
+    border-top-color: #a855f7;
+    border-radius: 50%;
+    animation: sd-spin 0.7s linear infinite;
+}
+.sd-error {
+    text-align: center; padding: 60px 20px; color: #f87171;
+}
+.sd-error i { font-size: 40px; margin-bottom: 12px; display: block; }
+
+/*Page*/
+.sd-page { max-width: 900px; }
+
+/*Header*/
+.sd-header {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+.sd-title {
+    font-size: 22px; font-weight: 600;
+    color: #f1e9ff; margin-bottom: 4px;
+}
+.sd-subtitle { font-size: 14px; color: #8b7fa8; }
+
+.sd-add-btn {
+    display: flex; align-items: center; gap: 7px;
+    padding: 10px 18px; border-radius: 10px;
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    color: white; border: none; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    transition: opacity 0.18s; white-space: nowrap;
+}
+.sd-add-btn:hover { opacity: 0.88; }
+
+/*Stat cards*/
+.sd-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+}
+@media (max-width: 640px) {
+    .sd-cards { grid-template-columns: 1fr; }
+}
+
+.sd-card {
+    background: #160d24;
+    border: 1px solid rgba(139,92,246,0.18);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex; align-items: center; gap: 16px;
+}
+.sd-card-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+}
+.sd-card--purple .sd-card-icon { background: rgba(168,85,247,0.15); color: #c084fc; }
+.sd-card--blue   .sd-card-icon { background: rgba(96,165,250,0.15);  color: #60a5fa; }
+.sd-card--green  .sd-card-icon { background: rgba(52,211,153,0.15);  color: #34d399; }
+
+.sd-card-label { font-size: 12px; color: #8b7fa8; margin-bottom: 6px; }
+.sd-card-value { font-size: 22px; font-weight: 600; color: #f1e9ff; line-height: 1; }
+.sd-card-unit  { font-size: 13px; font-weight: 400; color: #8b7fa8; }
+
+/*Section*/
+.sd-section {
+    background: #160d24;
+    border: 1px solid rgba(139,92,246,0.18);
+    border-radius: 16px;
+    overflow: hidden;
+}
+.sd-section-header {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid rgba(139,92,246,0.12);
+}
+.sd-section-title { font-size: 15px; font-weight: 500; color: #f1e9ff; }
+.sd-see-all {
+    display: flex; align-items: center; gap: 5px;
+    background: none; border: none; color: #a855f7;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    cursor: pointer; padding: 0; transition: opacity 0.15s;
+}
+.sd-see-all:hover { opacity: 0.75; }
+
+/*Empty*/
+.sd-empty {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 12px; padding: 52px 20px;
+    color: #8b7fa8;
+}
+.sd-empty i { font-size: 36px; }
+.sd-empty p { font-size: 14px; margin: 0; }
+
+/*Product list*/
+.sd-product-list { padding: 8px 0; }
+.sd-product-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 20px;
+    transition: background 0.15s;
+}
+.sd-product-row:hover { background: rgba(139,92,246,0.06); }
+
+.sd-product-img {
+    width: 48px; height: 48px; border-radius: 8px;
+    object-fit: cover; flex-shrink: 0;
+    border: 1px solid rgba(139,92,246,0.2);
+}
+.sd-product-info { flex: 1; min-width: 0; }
+.sd-product-name {
+    font-size: 14px; font-weight: 500;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sd-product-sub { font-size: 12px; color: #8b7fa8; margin-top: 2px; }
+.sd-product-price { font-size: 14px; font-weight: 500; color: #c084fc; white-space: nowrap; }
+
+.sd-product-badge {
+    font-size: 11px; font-weight: 500;
+    padding: 3px 10px; border-radius: 20px;
+    white-space: nowrap;
+}
+.sd-product-badge.active   { background: rgba(52,211,153,0.15); color: #34d399; }
+.sd-product-badge.inactive { background: rgba(248,113,113,0.12); color: #f87171; }

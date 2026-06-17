@@ -1,0 +1,331 @@
+@keyframes sap-slide-in { from { opacity:0; transform:translateX(40px); } to { opacity:1; transform:translateX(0); } }
+.sap-toast {
+    position: fixed; top: 24px; right: 24px; z-index: 9999;
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 18px; border-radius: 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    animation: sap-slide-in 0.25s ease;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+.sap-toast--success { background: #064e3b; color: #34d399; border: 1px solid #065f46; }
+.sap-toast--error   { background: #450a0a; color: #f87171; border: 1px solid #7f1d1d; }
+
+/*Layout*/
+.sap-page { width: 100%; }
+.sap-layout {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+@media (max-width: 900px) {
+    .sap-layout { grid-template-columns: 1fr; }
+}
+
+/*Section title*/
+.sap-form-title {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 16px; font-weight: 600; color: #f1e9ff;
+    margin-bottom: 20px;
+}
+.sap-form-title i { color: #a855f7; }
+
+/* FORM*/
+.sap-form {
+    background: #160d24;
+    border: 1px solid rgba(139,92,246,0.18);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex; flex-direction: column; gap: 18px;
+}
+
+/*Image upload*/
+.sap-img-section { display: flex; flex-direction: column; gap: 8px; }
+.sap-img-drop {
+    position: relative;
+    border: 2px dashed rgba(168,85,247,0.35);
+    border-radius: 12px; background: rgba(168,85,247,0.05);
+    height: 160px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+    cursor: pointer; transition: border-color 0.18s, background 0.18s;
+    overflow: hidden;
+}
+.sap-img-drop:hover { border-color: #a855f7; background: rgba(168,85,247,0.1); }
+.sap-img-drop i { font-size: 32px; color: #a855f7; }
+.sap-img-drop span { font-size: 14px; color: #8b7fa8; }
+.sap-img-hint { font-size: 11px !important; }
+.sap-img-drop.has-img { border-style: solid; border-color: rgba(168,85,247,0.4); }
+.sap-img-preview { width: 100%; height: 100%; object-fit: cover; }
+.sap-img-overlay {
+    position: absolute; inset: 0;
+    background: rgba(13,6,24,0.6);
+    display: flex; align-items: center; justify-content: center;
+}
+.sap-img-remove {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(248,113,113,0.12); border: 1px solid rgba(248,113,113,0.3);
+    color: #f87171; border-radius: 8px; padding: 6px 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 12px;
+    cursor: pointer; transition: all 0.15s; align-self: flex-start;
+}
+.sap-img-remove:hover { background: rgba(248,113,113,0.22); }
+
+/*Fields*/
+.sap-field { display: flex; flex-direction: column; gap: 6px; }
+.sap-label { font-size: 13px; font-weight: 500; color: #c4b5fd; }
+.sap-label span { color: #f87171; }
+
+.sap-input {
+    background: #0d0618; border: 1px solid rgba(139,92,246,0.25);
+    border-radius: 10px; padding: 10px 14px;
+    color: #f1e9ff; font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color 0.18s;
+    width: 100%;
+}
+.sap-input:focus { border-color: #a855f7; }
+.sap-input::placeholder { color: #4b3f6b; }
+.sap-input option, .sap-input optgroup { background: #160d24; }
+
+.sap-textarea { resize: vertical; min-height: 90px; }
+
+.sap-price-hint { font-size: 12px; color: #a855f7; margin-top: 2px; }
+
+.sap-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 480px) { .sap-row { grid-template-columns: 1fr; } }
+
+/*Switch cho thuê*/
+.sap-rentable-row {
+    display: flex; align-items: center;
+    justify-content: space-between; margin-bottom: 6px;
+}
+.sap-switch { position: relative; display: inline-block; width: 38px; height: 22px; }
+.sap-switch input { opacity: 0; width: 0; height: 0; }
+.sap-switch-track {
+    position: absolute; inset: 0; border-radius: 11px;
+    background: #2e1f4e; cursor: pointer; transition: background 0.2s;
+}
+.sap-switch-track::after {
+    content: ""; position: absolute;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: white; top: 3px; left: 3px; transition: left 0.2s;
+}
+.sap-switch input:checked + .sap-switch-track { background: #7c3aed; }
+.sap-switch input:checked + .sap-switch-track::after { left: 19px; }
+
+/*Variants*/
+.sap-variants-section {
+    background: rgba(168,85,247,0.04);
+    border: 1px solid rgba(139,92,246,0.14);
+    border-radius: 12px; padding: 14px;
+    display: flex; flex-direction: column; gap: 10px;
+}
+.sap-variants-header {
+    display: flex; align-items: center;
+    justify-content: space-between;
+}
+.sap-add-variant-btn {
+    display: flex; align-items: center; gap: 5px;
+    background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.3);
+    color: #c084fc; border-radius: 8px; padding: 5px 11px;
+    font-family: 'DM Sans', sans-serif; font-size: 12px;
+    cursor: pointer; transition: all 0.15s;
+}
+.sap-add-variant-btn:hover { background: rgba(168,85,247,0.25); }
+
+.sap-variant-row {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.sap-variant-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(168,85,247,0.2); color: #c084fc;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; flex-shrink: 0;
+}
+.sap-variant-input { flex: 1; min-width: 70px; padding: 8px 10px; font-size: 13px; }
+.sap-remove-variant {
+    background: none; border: none; color: #f87171;
+    cursor: pointer; font-size: 14px; padding: 4px; transition: opacity 0.15s;
+}
+.sap-remove-variant:hover { opacity: 0.7; }
+
+/*Spinner*/
+@keyframes sap-rotate { to { transform: rotate(360deg); } }
+.sap-spin {
+    display: inline-block; width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white; border-radius: 50%;
+    animation: sap-rotate 0.7s linear infinite;
+    vertical-align: middle;
+}
+
+/*Submit*/
+.sap-submit-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px; border-radius: 12px;
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    color: white; border: none; font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    transition: opacity 0.18s; margin-top: 4px;
+}
+.sap-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.sap-submit-btn:not(:disabled):hover { opacity: 0.88; }
+
+/*PRODUCT LIST PANEL*/
+.sap-list-panel {
+    background: #160d24;
+    border: 1px solid rgba(139,92,246,0.18);
+    border-radius: 16px; padding: 24px;
+}
+.sap-list-loading, .sap-list-empty {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 12px; padding: 48px 20px;
+    color: #8b7fa8; font-size: 14px;
+}
+.sap-list-empty i { font-size: 36px; }
+
+.sap-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+}
+.sap-product-card {
+    background: #0d0618;
+    border: 1px solid rgba(139,92,246,0.16);
+    border-radius: 12px; overflow: hidden;
+    transition: border-color 0.18s;
+}
+.sap-product-card:hover { border-color: rgba(168,85,247,0.4); }
+.sap-product-card-img {
+    width: 100%; aspect-ratio: 1/1; object-fit: cover;
+    display: block;
+}
+.sap-product-card-body { padding: 10px 12px; }
+.sap-product-card-name {
+    font-size: 13px; font-weight: 500;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin-bottom: 3px;
+}
+.sap-product-card-sub { font-size: 11px; color: #8b7fa8; margin-bottom: 6px; }
+.sap-product-card-price { font-size: 13px; color: #c084fc; font-weight: 500; margin-bottom: 8px; }
+.sap-product-card-footer {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+
+.sap-badge {
+    font-size: 10px; font-weight: 500;
+    padding: 2px 8px; border-radius: 20px;
+}
+.sap-badge.active   { background: rgba(52,211,153,0.15);  color: #34d399; }
+.sap-badge.inactive { background: rgba(248,113,113,0.12); color: #f87171; }
+.sap-badge.rent     { background: rgba(96,165,250,0.12);  color: #60a5fa; }
+
+/*Card actions*/
+.sap-card-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.sap-edit-btn,
+.sap-delete-btn {
+    background: none; border: none;
+    color: #8b7fa8; cursor: pointer; font-size: 13px;
+    padding: 5px 6px; border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+    display: flex; align-items: center; justify-content: center;
+}
+.sap-edit-btn:hover {
+    color: #c084fc;
+    background: rgba(192,132,252,0.12);
+}
+.sap-delete-btn:hover {
+    color: #f87171;
+    background: rgba(248,113,113,0.1);
+}
+
+/* Card đang được chỉnh sửa*/
+.sap-product-card.editing {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 2px rgba(124,58,237,0.25);
+}
+.sap-product-card.editing .sap-edit-btn {
+    color: #c084fc;
+    background: rgba(192,132,252,0.12);
+}
+
+/*Form title row*/
+.sap-form-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+.sap-form-title-row .sap-form-title {
+    margin-bottom: 0;
+}
+.sap-cancel-edit-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 8px;
+    background: rgba(248,113,113,0.1);
+    border: 1px solid rgba(248,113,113,0.25);
+    color: #f87171; font-size: 12px; font-weight: 500;
+    cursor: pointer; white-space: nowrap;
+    transition: all 0.2s;
+}
+.sap-cancel-edit-btn:hover {
+    background: rgba(248,113,113,0.18);
+    border-color: rgba(248,113,113,0.45);
+}
+
+/* Submit btn*/
+.sap-submit-btn.edit-mode {
+    background: linear-gradient(135deg, #059669, #047857);
+}
+
+/*Edit mode*/
+.sap-form-title-row {
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 10px;
+}
+.sap-cancel-edit-btn {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.3);
+    color: #f87171; border-radius: 8px; padding: 5px 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 12px;
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.sap-cancel-edit-btn:hover { background: rgba(248,113,113,0.2); }
+
+.sap-submit-btn.edit-mode {
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+}
+
+/* Card đang được edit thì highlight*/
+.sap-product-card.editing {
+    border-color: #a855f7;
+    box-shadow: 0 0 0 2px rgba(168,85,247,0.25);
+}
+
+/*Card action buttons*/
+.sap-card-actions {
+    margin-left: auto;
+    display: flex; align-items: center; gap: 4px;
+}
+.sap-edit-btn {
+    background: none; border: none;
+    color: #8b7fa8; cursor: pointer; font-size: 13px;
+    padding: 3px 5px; transition: color 0.15s; border-radius: 6px;
+}
+.sap-edit-btn:hover {
+    color: #a855f7;
+    background: rgba(168,85,247,0.12);
+}
+.sap-delete-btn {
+    background: none; border: none;
+    color: #8b7fa8; cursor: pointer; font-size: 13px;
+    padding: 3px 5px; transition: color 0.15s; border-radius: 6px;
+}
+.sap-delete-btn:hover { color: #f87171; background: rgba(248,113,113,0.1); }
